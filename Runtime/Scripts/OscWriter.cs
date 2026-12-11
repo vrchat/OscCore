@@ -193,7 +193,7 @@ namespace OscCore
         /// <summary>Convenience function to write a 64-bit NTP timestamp element for the curernt system time</summary>
         public void WriteCurrentTimestamp()
         {
-            NtpTimestamp time = new NtpTimestamp(DateTime.Now);
+            NtpTimestamp time = new NtpTimestamp(DateTime.UtcNow);
             time.ToBigEndianBytes((uint*)(m_BufferPtr + m_Length));
             m_Length += 8;
         }
